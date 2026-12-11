@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_crissa_tools_repo_has_23_manifests_and_clean_install(tmp_path):
+def test_crissa_tools_repo_has_26_manifests_and_clean_install(tmp_path):
     manifests = sorted((ROOT / "modules" / "tools").glob("*/tool.json"))
-    assert len(manifests) == 23
+    assert len(manifests) == 26
     for mf in manifests:
         d = json.loads(mf.read_text(encoding="utf-8"))
         assert d["schema"] == "crissa-tool/v1" and d["id"] == mf.parent.name
@@ -21,7 +21,7 @@ def test_crissa_tools_repo_has_23_manifests_and_clean_install(tmp_path):
     r = subprocess.run(["bash", str(ROOT / "install.sh"), "--home", str(home)],
                        capture_output=True, text=True, timeout=30)
     assert r.returncode == 0, r.stderr
-    assert len(list((home / "tools.d").glob("*/tool.json"))) == 23
+    assert len(list((home / "tools.d").glob("*/tool.json"))) == 26
     addon = json.loads((home / "addons.d" / "crissa-tools.json").read_text(encoding="utf-8"))
     assert addon["id"] == "crissa-tools" and addon["brain"] == "ops" and "krew" in addon["stacks_with"]
     assert (home / "memory" / "index.db").is_file()

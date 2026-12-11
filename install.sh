@@ -35,4 +35,4 @@ Path(sys.argv[1]).write_text(json.dumps({
     "stacks_with": ["krew"],
 }, indent=2) + "\n", encoding="utf-8")
 PY
-echo "crissa-tools $VER installed into $HOME_DIR (23 tool manifests + index schema; no service started)."
+echo "crissa-tools $VER installed into $HOME_DIR (26 tool manifests + index schema; no service started)."
